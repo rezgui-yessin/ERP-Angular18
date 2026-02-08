@@ -1,18 +1,24 @@
-<div class="login-container">
-  <mat-card class="login-card">
-    <mat-card-header>
-      <mat-card-title>ERP System Login</mat-card-title>
-      <mat-card-subtitle>Welcome back, please sign in</mat-card-subtitle>
-    </mat-card-header>
+<div class="auth-container">
+  <div class="auth-card mat-elevation-z4">
+    <div class="auth-header">
+      <div class="logo-circle">
+        <mat-icon>dashboard</mat-icon>
+      </div>
+      <h2>Welcome Back</h2>
+      <p>Sign in to continue to ERP System</p>
+    </div>
     
-    <mat-card-content>
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <p class="error-msg" *ngIf="error">{{ error }}</p>
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="error-banner" *ngIf="error">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ error }}</span>
+      </div>
 
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Email</mat-label>
-          <input matInput formControlName="email" placeholder="Ex. admin@erp.com">
-          <mat-icon matSuffix>email</mat-icon>
+      <div class="form-field-group">
+        <mat-form-field appearance="outline">
+          <mat-label>Email Address</mat-label>
+          <input matInput formControlName="email" placeholder="name@example.com">
+          <mat-icon matPrefix>email</mat-icon>
           <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
             Please enter a valid email address
           </mat-error>
@@ -21,9 +27,10 @@
           </mat-error>
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="full-width">
+        <mat-form-field appearance="outline">
           <mat-label>Password</mat-label>
           <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+          <mat-icon matPrefix>lock</mat-icon>
           <button mat-icon-button matSuffix (click)="hidePassword = !hidePassword" type="button">
             <mat-icon>{{hidePassword ? 'visibility_off' : 'visibility'}}</mat-icon>
           </button>
@@ -31,20 +38,23 @@
             Password is required
           </mat-error>
         </mat-form-field>
-
-        <div class="actions">
-          <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || loading" class="full-width">
-            <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
-            <span *ngIf="!loading">LOGIN</span>
-          </button>
-        </div>
-      </form>
-    </mat-card-content>
-    <mat-card-footer>
-      <div class="footer-links">
-        <a href="#">Forgot Password?</a>
-        <a href="#">Create Account</a>
       </div>
-    </mat-card-footer>
-  </mat-card>
+
+      <div class="actions">
+        <div class="forgot-pass">
+          <a routerLink="/forgot-password">Forgot Password?</a>
+        </div>
+        
+        <button mat-raised-button color="primary" type="submit" 
+                [disabled]="loginForm.invalid || loading" class="submit-btn">
+          <mat-spinner diameter="20" *ngIf="loading" color="accent"></mat-spinner>
+          <span *ngIf="!loading">Sign In</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="auth-footer">
+      <p>Don't have an account? <a routerLink="/register">Create Account</a></p>
+    </div>
+  </div>
 </div>

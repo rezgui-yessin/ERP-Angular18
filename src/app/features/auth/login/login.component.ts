@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { MATERIAL_MODULES } from '../../../shared/material-imports';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, ...MATERIAL_MODULES],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, ...MATERIAL_MODULES],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
